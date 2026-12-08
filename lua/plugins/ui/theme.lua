@@ -88,6 +88,17 @@ return {
 			hl("DiagnosticInfo", { fg = "#48A0C7" })
 			hl("DiagnosticHint", { fg = "#8C8C8C" })
 
+			-- neo-tree（侧边栏跟随编辑器底色，目录/图标用 Dark 2026 链接蓝）
+			hl("NeoTreeNormal", { fg = "#bfbfbf", bg = "#121314" })
+			hl("NeoTreeNormalNC", { fg = "#bfbfbf", bg = "#121314" })
+			hl("NeoTreeWinSeparator", { fg = "#2A2B2C", bg = "#121314" })
+			hl("NeoTreeEndOfBuffer", { fg = "#121314", bg = "#121314" })
+			hl("NeoTreeTitleBar", { fg = "#48A0C7", bg = "#191A1B", bold = true })
+			hl("NeoTreeRootName", { fg = "#48A0C7", bold = true })
+			hl("NeoTreeDirectoryName", { fg = "#48A0C7" })
+			hl("NeoTreeDirectoryIcon", { fg = "#48A0C7" })
+			hl("NeoTreeExpander", { fg = "#8C8C8C" })
+
 			-- 2026 把关键字/存储类换成蓝色 #569cd6（github_dark_default 是红 #ff7b72）
 			for _, g in ipairs({
 				"Keyword",

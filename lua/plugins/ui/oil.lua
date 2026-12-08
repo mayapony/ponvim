@@ -3,18 +3,18 @@ return {
 	event = "VeryLazy",
 	keys = {
 		{
-			"<leader>ee",
+			"<leader>oe",
 			function()
 				require("oil").toggle_float()
 			end,
-			desc = "[E]xplore",
+			desc = "[O]il [E]xplore",
 		},
 		{
-			"<leader>er",
+			"<leader>or",
 			function()
 				require("oil").toggle_float(vim.fs.root(0, { ".git" }) or vim.fn.getcwd())
 			end,
-			desc = "[E]xplore [R]oot",
+			desc = "[O]il [R]oot",
 		},
 	},
 	dependencies = { "nvim-tree/nvim-web-devicons" },

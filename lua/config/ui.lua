@@ -165,6 +165,7 @@ local ignored = {
 	alpha = true,
 	dashboard = true,
 	lazy = true,
+	["neo-tree"] = true,
 	oil = true,
 	Trouble = true,
 }
@@ -312,10 +313,14 @@ function M.setup()
 	})
 
 	-- 文件树不需要折叠
-	vim.api.nvim_create_autocmd("FileType", {
-		pattern = { "neo-tree" },
+	-- neo-tree 先触发 FileType 再把 buffer 挪进新窗口（窗口级 foldenable 不会跟过去），
+	-- 所以 BufWinEnter 里再设一次
+	vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+		pattern = "*",
 		callback = function()
-			vim.opt_local.foldenable = false
+			if vim.bo.filetype == "neo-tree" or vim.bo.filetype == "oil" then
+				vim.opt_local.foldenable = false
+			end
 		end,
 	})
 end

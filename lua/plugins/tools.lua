@@ -15,6 +15,7 @@ return {
 				{ "<leader>g", group = "Git" },
 				{ "<leader>h", group = "Harpoon" },
 				{ "<leader>m", group = "Manager" },
+				{ "<leader>o", group = "Oil" },
 				{ "<leader>q", group = "Session" },
 				{ "<leader>r", group = "Reload" },
 				{ "<leader>t", group = "Toggle" },
