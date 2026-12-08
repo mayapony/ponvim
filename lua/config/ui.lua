@@ -215,10 +215,10 @@ end
 -- Mode indicator: cursorline tint per mode (replaces modes.nvim)
 ------------------------------------------------------------
 local MODE_COLORS = {
-	copy = "#f5c359",   -- operator-pending: y
-	delete = "#c75c6a", -- operator-pending: d/c/x/...
-	insert = "#78ccc5",
-	visual = "#9745be",
+	copy = "#E5BA7D",   -- operator-pending: y（Dark 2026 警告黄）
+	delete = "#F48771", -- operator-pending: d/c/x/...（Dark 2026 错误红）
+	insert = "#48A0C7", -- Dark 2026 链接青蓝
+	visual = "#D2A8FF", -- Dark 2026 函数紫
 }
 local MODE_OPACITY = 0.15
 

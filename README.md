@@ -107,7 +107,7 @@ React Project
 | 查找 | telescope.nvim、telescope-fzf-native.nvim |
 | Git | neogit、gitsigns.nvim、diffview.nvim |
 | 格式化 / 检查 | conform.nvim、nvim-lint |
-| UI | catppuccin、noice.nvim、dressing.nvim、alpha-nvim、oil.nvim、nvim-web-devicons、nvim-colorizer.lua |
+| UI | catppuccin、noice.nvim、dressing.nvim、alpha-nvim、oil.nvim、markdown-preview.nvim、nvim-web-devicons、nvim-colorizer.lua |
 | 折叠 | Neovim 原生 foldexpr（treesitter 优先，缩进回退；nvim-ufo 已停用） |
 | 其他工具 | trouble.nvim、which-key.nvim、harpoon、persistence.nvim、nvim-spectre、text-case.nvim、todo-comments.nvim、tmux.nvim、yazi.nvim、hawtkeys.nvim、markview.nvim |
 
