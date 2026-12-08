@@ -1,0 +1,34 @@
+return {
+	{
+		"projekt0n/github-nvim-theme",
+		name = "github-theme",
+		priority = 10000,
+		lazy = false,
+		config = function()
+			-- 让插件/状态栏按浅色背景处理
+			vim.o.background = "light"
+			require("github-theme").setup({
+				options = {
+					transparent = true,
+					terminal_colors = true,
+					styles = {
+						comments = "italic",
+						keywords = "NONE",
+						functions = "NONE",
+						strings = "NONE",
+						variables = "NONE",
+					},
+				},
+			})
+
+			vim.cmd.colorscheme("github_light_default")
+
+			-- transparent bg + GitHub Light 覆盖（WinBar 主题不管）
+			vim.api.nvim_set_hl(0, "Normal", { bg = "NONE", ctermbg = "NONE" })
+			vim.api.nvim_set_hl(0, "WinBar", { fg = "#8250DF", bg = "#F6F8FA", bold = true })
+			vim.api.nvim_set_hl(0, "StatusLine", { bg = "#F6F8FA" })
+			vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#F6F8FA" })
+			vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#D0D7DE", bg = "#F6F8FA" })
+		end,
+	},
+}
