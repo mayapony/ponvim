@@ -122,12 +122,23 @@ return {
 			-- 	return diagnostic
 			-- end)
 
+			-- 只跑本机装了的 linter：缺二进制时 nvim-lint 会用 ERROR 级 notify，
+			-- 在 autocmd 里会变成 "Error in BufEnter Autocommands" 中断操作
+			local function available(linter)
+				if vim.fn.executable(linter.name) == 1 then
+					return true
+				end
+				-- eslint 自己会优先用项目内的 node_modules/.bin/eslint
+				local bin = vim.fn.getcwd() .. "/node_modules/.bin/" .. linter.name
+				return (vim.uv or vim.loop).fs_stat(bin) ~= nil
+			end
+
 			local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
 
 			vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
 				group = lint_augroup,
 				callback = function()
-					lint.try_lint()
+					lint.try_lint(nil, { filter = available })
 				end,
 			})
 		end,
